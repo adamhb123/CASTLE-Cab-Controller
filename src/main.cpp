@@ -54,23 +54,25 @@ void setup()
 
 void loop()
 {
-  for (size_t i = 0; i < n_buttons; i++)
-  {
-    int state = digitalRead(buttons[i].pin);
-    while (state == LOW && buttons[i].lastState == HIGH)
+    for (size_t i = 0; i < n_buttons; i++)
     {
-      //char buff[32];
-      //sprintf(buff, "//%s pressed", buttons[i].name);
-      //Serial.println(buff);
-      //enqueue(key_queue, buttons[i].map_key);
-      Keyboard.press(buttons[i].map_key);
-      delay(10);
-      state = digitalRead(buttons[i].pin);
+        int state = digitalRead(buttons[i].pin);
+
+        // check if the button state changed
+        if (state != buttons[i].lastState)
+        {
+            if (state == LOW)
+            {
+                Keyboard.press(buttons[i].map_key);
+            }
+            else
+            {
+                Keyboard.release(buttons[i].map_key);
+            }
+
+            buttons[i].lastState = state;
+        }
     }
-    if(buttons[i].lastState == HIGH) {
-      Keyboard.release(buttons[i].map_key);
-    }
-    buttons[i].lastState = state;
-  }
-  //processKeyQueue(key_queue);
+
+    delay(5);
 }
